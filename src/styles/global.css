@@ -118,6 +118,15 @@ b {
   color: var(--md-comp-prose-link-hover-color);
   text-decoration-thickness: var(--md-sys-size-border-thick);
 }
+.prose .heading-link {
+  color: inherit;
+}
+.prose .heading-link:not(:hover, :focus-visible) {
+  text-decoration-line: none;
+}
+.prose :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-block-start: var(--md-sys-spacing-8);
+}
 .prose img {
   display: block;
   margin-inline: auto;
