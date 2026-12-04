@@ -11,7 +11,7 @@ const external = url.startsWith("https://");
 
 <a href={url}>
   <Icon name={icon} />
-  <span>{name}</span>
+  <span class="label">{name}</span>
   {external && <Icon name="arrow-up-right" />}
 </a>
 
@@ -25,15 +25,15 @@ const external = url.startsWith("https://");
     font: var(--md-sys-typescale-body-medium);
     text-decoration: none;
   }
-  span {
+  .label {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  a:hover span {
+  a:hover .label {
     text-decoration: underline;
     text-underline-offset: var(--md-sys-spacing-1);
   }
-  a :global(svg:last-child:not(:first-child)) {
+  a :global(.icon:last-child:not(:first-child)) {
     width: var(--md-sys-spacing-3);
     height: var(--md-sys-spacing-3);
   }

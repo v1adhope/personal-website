@@ -72,7 +72,7 @@ Compact layouts put navigation below the site name and dates above post titles. 
 | ----------------------- | ----------------------------------------------------------------- |
 | `Header` / `Navigation` | Site identity, always-visible navigation, current-page state      |
 | `Footer` / `Social`     | Contact links, decorative icons, arrows only on external websites |
-| `Icon`                  | Shared inline SVG icons with accessible decorative markup         |
+| `Icon`                  | Shared SVG icons from `public/icons`, displayed as CSS masks      |
 | `PageIntro`             | Eyebrow, title, optional count, description, action slot          |
 | `SectionHeading`        | Section title and optional link with count                        |
 | `TextLink`              | Text action with arrow and optional count badge                   |
