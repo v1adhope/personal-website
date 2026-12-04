@@ -3,7 +3,13 @@ import Icon from "./Icon.astro";
 interface Props {
   name: string;
   url: string;
-  icon: "file-text" | "code" | "linkedin" | "telegram" | "rss" | "mail";
+  icon:
+    | "file-text"
+    | "brand-github"
+    | "brand-linkedin"
+    | "brand-telegram"
+    | "rss"
+    | "mail";
 }
 const { name, url, icon } = Astro.props;
 const external = url.startsWith("https://");
