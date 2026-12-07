@@ -8,6 +8,7 @@ html {
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-ref-typeface-plain);
   font-optical-sizing: auto;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
