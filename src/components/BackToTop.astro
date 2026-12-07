@@ -1,0 +1,96 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<a
+  class="back-to-top"
+  href="#top"
+  aria-label="Back to top"
+  title="Back to top"
+  hidden
+>
+  <svg
+    class="progress-ring"
+    viewBox="0 0 47 47"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle class="progress-track" cx="23.5" cy="23.5" r="19.5" />
+    <circle
+      class="progress-value"
+      cx="23.5"
+      cy="23.5"
+      r="19.5"
+      pathLength="1"
+      transform="rotate(-90 23.5 23.5)"
+    />
+  </svg>
+  <Icon name="arrow-up" />
+</a>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>(".back-to-top");
+
+  function updateProgress() {
+    if (!link) return;
+
+    const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const progress =
+      scrollableHeight > 0
+        ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+        : 0;
+
+    link.hidden = progress === 0;
+    link.style.setProperty("--scroll-progress", String(progress));
+  }
+
+  updateProgress();
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  window.addEventListener("pageshow", updateProgress);
+  new ResizeObserver(updateProgress).observe(document.body);
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    inset-block-end: max(var(--md-sys-spacing-6), env(safe-area-inset-bottom));
+    inset-inline-end: max(var(--md-sys-spacing-6), env(safe-area-inset-right));
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--md-sys-size-touch-target);
+    height: var(--md-sys-size-touch-target);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+  }
+  .back-to-top[hidden] {
+    display: none;
+  }
+  .back-to-top:hover {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-primary);
+  }
+  .progress-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: var(--md-sys-size-border-thick);
+    pointer-events: none;
+  }
+  .progress-track {
+    stroke: var(--md-sys-color-outline-variant);
+  }
+  .progress-value {
+    stroke: var(--md-sys-color-primary);
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--scroll-progress, 0));
+  }
+</style>
