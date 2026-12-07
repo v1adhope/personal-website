@@ -12,9 +12,6 @@ export function getTagLabel(tag: string = "Interest") {
     dns: "DNS",
     golang: "Go",
     macos: "MacOS",
-    postgres: "Postgres",
-    react: "React",
-    obsidian: "Obsidian",
   };
   return names[tag] ?? sentenceCase(tag);
 }
