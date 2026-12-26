@@ -17,8 +17,8 @@ export function getTagLabel(tag: string = "Interest") {
 }
 
 export function newestFirst(posts: CollectionEntry<"blog">[]) {
-  return [...posts].sort(
-    (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+  return [...posts].sort((a, b) =>
+    b.id.localeCompare(a.id, "en", { numeric: true }),
   );
 }
 
