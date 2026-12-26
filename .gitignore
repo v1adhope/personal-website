@@ -26,7 +26,8 @@ pnpm-debug.log*
 # VS Code settings
 .vscode/
 
-# Wrangler build artifacts and local state
+# Cloudflare build artifacts and local state
+.cloudflare/
 .wrangler/
 
 # Playwright MCP artifacts
