@@ -72,7 +72,7 @@ Compact layouts put navigation below the site name and dates above post titles. 
 | ----------------------- | ----------------------------------------------------------------- |
 | `Header` / `Navigation` | Site identity, always-visible navigation, current-page state      |
 | `Footer` / `Social`     | Contact links, decorative icons, arrows only on external websites |
-| `Icon`                  | Shared SVG icons from `public/icons`, displayed as CSS masks      |
+| `Icon`                  | Shared Tabler SVG icons displayed as CSS masks                    |
 | `PageIntro`             | Eyebrow, title, optional count, description, action slot          |
 | `SectionHeading`        | Section title and optional link with count                        |
 | `TextLink`              | Text action with arrow and optional count badge                   |
@@ -86,3 +86,7 @@ Compact layouts put navigation below the site name and dates above post titles. 
 Keyboard focus remains visible, links use semantic HTML, long text wraps, and code blocks and tables can scroll within the reading column.
 
 Post links use the primary color and a permanent underline with the shared border thickness and underline spacing. On hover, the prose link color token mixes the on-surface color into primary using the shared hover opacity, and the underline uses the thick border token. Keyboard focus uses the shared focus indicator thickness and offset.
+
+## Icons
+
+Use Tabler Icons for all interface icons. Store each SVG under its upstream filename in `public/icons/`, add the icon name to `src/components/Icon.astro`, and render it through the shared `Icon` component. [Tabler icon catalog](https://tabler.io/icons) · [MIT license](../public/icons/LICENSE)
