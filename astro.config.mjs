@@ -11,6 +11,7 @@ export default defineConfig({
   adapter: cloudflare(),
   session: false,
   markdown: {
+    syntaxHighlight: false,
     processor: satteri({
       hastPlugins: [
         satteriHeadingIdsPlugin(),

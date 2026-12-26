@@ -156,6 +156,8 @@ b {
   border: var(--md-sys-size-border) solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-small);
   font: var(--md-sys-typescale-body-medium);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .prose code {
   font-family: var(--md-ref-typeface-monospace);

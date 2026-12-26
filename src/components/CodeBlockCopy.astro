@@ -1,0 +1,131 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<template id="code-copy-template">
+  <div class="copyable-code">
+    <button type="button" aria-label="Copy code" title="Copy code">
+      <span data-copy-icon="default">
+        <Icon name="copy" />
+      </span>
+      <span data-copy-icon="success">
+        <Icon name="check" />
+      </span>
+      <span data-copy-icon="failure">
+        <Icon name="x" />
+      </span>
+    </button>
+    <span class="copy-feedback" role="status"></span>
+  </div>
+</template>
+
+<script>
+  const template = document.querySelector<HTMLTemplateElement>(
+    "#code-copy-template",
+  );
+
+  if (template && navigator.clipboard?.writeText) {
+    for (const pre of document.querySelectorAll<HTMLPreElement>(".prose pre")) {
+      const code = pre.querySelector(":scope > code");
+      if (!code) continue;
+
+      const wrapper = template.content.firstElementChild?.cloneNode(true) as
+        HTMLElement | undefined;
+      const button = wrapper?.querySelector("button");
+      const feedback = wrapper?.querySelector(".copy-feedback");
+      if (!wrapper || !button || !feedback) continue;
+
+      if (!pre.hasAttribute("tabindex")) pre.tabIndex = 0;
+      pre.before(wrapper);
+      wrapper.prepend(pre);
+
+      let feedbackTimeout: number | undefined;
+      let copying = false;
+      button.addEventListener("click", async () => {
+        if (copying) return;
+        copying = true;
+        window.clearTimeout(feedbackTimeout);
+        feedback.textContent = "";
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? "");
+          button.dataset.copyState = "success";
+          feedback.textContent = "Copied";
+        } catch {
+          button.dataset.copyState = "failure";
+          feedback.textContent = "Copy failed";
+        } finally {
+          copying = false;
+        }
+        feedbackTimeout = window.setTimeout(() => {
+          delete button.dataset.copyState;
+          feedback.textContent = "";
+        }, 2000);
+      });
+    }
+  }
+</script>
+
+<style>
+  .copyable-code {
+    position: relative;
+  }
+  .copyable-code :global(pre) {
+    padding-inline-end: var(--md-sys-spacing-12);
+  }
+  button {
+    position: absolute;
+    inset-block-start: var(--md-sys-spacing-1);
+    inset-inline-end: var(--md-sys-spacing-1);
+    display: grid;
+    place-items: center;
+    inline-size: var(--md-sys-size-touch-target);
+    block-size: var(--md-sys-size-touch-target);
+    border-radius: var(--md-sys-shape-corner-small);
+    outline-offset: calc(-1 * var(--md-sys-spacing-1));
+    background: transparent;
+    color: var(--md-sys-color-primary);
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+  }
+  button::before {
+    content: "";
+    grid-area: 1 / 1;
+    inline-size: var(--md-sys-spacing-8);
+    block-size: var(--md-sys-spacing-8);
+    border: var(--md-sys-size-border) solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-surface-container);
+  }
+  [data-copy-icon] {
+    display: none;
+    grid-area: 1 / 1;
+  }
+  button:not([data-copy-state]) [data-copy-icon="default"],
+  button[data-copy-state="success"] [data-copy-icon="success"],
+  button[data-copy-state="failure"] [data-copy-icon="failure"] {
+    display: grid;
+  }
+  button:hover::before {
+    background: var(--md-sys-color-primary-container);
+  }
+  button[data-copy-state],
+  .copyable-code:focus-within button {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  @media (hover: hover) {
+    .copyable-code:hover button {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  .copy-feedback {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
