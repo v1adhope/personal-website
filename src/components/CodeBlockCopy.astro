@@ -84,8 +84,6 @@ import Icon from "./Icon.astro";
     outline-offset: calc(-1 * var(--md-sys-spacing-1));
     background: transparent;
     color: var(--md-sys-color-primary);
-    opacity: 0;
-    pointer-events: none;
     cursor: pointer;
   }
   button::before {
@@ -109,15 +107,10 @@ import Icon from "./Icon.astro";
   button:hover::before {
     background: var(--md-sys-color-primary-container);
   }
-  button[data-copy-state],
-  .copyable-code:focus-within button {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  @media (hover: hover) {
-    .copyable-code:hover button {
-      opacity: 1;
-      pointer-events: auto;
+  @media (hover: hover) and (not (any-pointer: coarse)) {
+    .copyable-code:not(:hover, :focus-within) button:not([data-copy-state]) {
+      opacity: 0;
+      pointer-events: none;
     }
   }
   .copy-feedback {
