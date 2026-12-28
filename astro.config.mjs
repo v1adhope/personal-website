@@ -22,5 +22,5 @@ export default defineConfig({
       ],
     }),
   },
-  site: "https://vladislavgardner.vladislavgardner.workers.dev/",
+  site: "https://blog.vladislavgardner.workers.dev/",
 });
