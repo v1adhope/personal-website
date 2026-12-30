@@ -6,6 +6,7 @@ Personal blog built with Astro, Markdown, and RSS, hosted on Cloudflare Workers.
 
 - Use Astro components; do not add UI frameworks.
 - Prefer native HTML and CSS features; use JavaScript only for behavior they cannot provide.
+- Do not add code comments unless the user asks for them.
 - Use `rem` for text and spacing, `px` for fixed details, flexible widths for layout, and unitless line heights.
 - Use Tabler Icons for all interface icons. Keep their upstream SVG filenames in `public/icons/` and render them through `src/components/Icon.astro`.
 
