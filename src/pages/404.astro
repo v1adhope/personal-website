@@ -1,0 +1,19 @@
+---
+import PageIntro from "../components/PageIntro.astro";
+import TextLink from "../components/TextLink.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Page not found";
+---
+
+<BaseLayout
+  pageTitle={title}
+  description="The requested page could not be found."
+>
+  <PageIntro
+    title={title}
+    description="The link may be out of date, or there may be a typo in the address."
+  >
+    <TextLink href="/blog/">Browse all posts</TextLink>
+  </PageIntro>
+</BaseLayout>
