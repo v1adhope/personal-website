@@ -137,6 +137,7 @@ b {
 .prose img {
   display: block;
   margin-inline: auto;
+  border: var(--md-sys-size-border) solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-small);
 }
 .prose blockquote {
