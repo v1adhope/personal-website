@@ -46,14 +46,11 @@ const {
     <title>{pageTitle} | {siteTitle}</title>
   </head>
   <body id="top">
-    <a class="skip-link" href="#main-content">
-      Skip to content
-    </a>
     <div class="site-container">
       <div class="header-layout">
         <Header siteTitle={siteTitle} />
       </div>
-      <main id="main-content" class="page-stack" tabindex="-1">
+      <main class="page-stack">
         <slot />
       </main>
       <div class="footer-layout">

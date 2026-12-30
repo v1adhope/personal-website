@@ -81,7 +81,7 @@ Compact layouts put navigation below the site name and dates above post titles. 
 | `TagList` / `TagLink`   | Linked interests as chips or cards with optional counts           |
 | `TagGrid`               | Shared responsive grid of interest cards with post counts         |
 
-`BaseLayout` supplies the shared shell, metadata, font preload, RSS discovery, and skip link. `MarkdownPostLayout` supplies article metadata, tags, prose styling, and archive links. Content queries and label formatting run during Astro rendering; no scripts are sent to the browser. Reading times are omitted. RSS and Email have their own icons and no arrow.
+`BaseLayout` supplies the shared shell, metadata, font preload, and RSS discovery. `MarkdownPostLayout` supplies article metadata, tags, prose styling, and archive links. Content queries and label formatting run during Astro rendering; no scripts are sent to the browser. Reading times are omitted. RSS and Email have their own icons and no arrow.
 
 Keyboard focus remains visible, links use semantic HTML, long text wraps, and code blocks and tables can scroll within the reading column.
 
