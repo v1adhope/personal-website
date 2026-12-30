@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import CodeBlockCopy from "../components/CodeBlockCopy.astro";
+import PostImageViewer from "../components/PostImageViewer.astro";
 import PageIntro from "../components/PageIntro.astro";
 import TagList from "../components/TagList.astro";
 import TextLink from "../components/TextLink.astro";
@@ -23,7 +24,7 @@ const date = dateFormatter.format(frontmatter.pubDate);
     </PageIntro>
     <div class="section">
       <TagList tags={frontmatter.tags} />
-      <div class="prose">
+      <div class="prose" data-post-content>
         <slot />
       </div>
       <CodeBlockCopy />
@@ -33,6 +34,7 @@ const date = dateFormatter.format(frontmatter.pubDate);
       <TextLink href="/blog/">All posts</TextLink>
     </footer>
   </article>
+  <PostImageViewer />
 </BaseLayout>
 
 <style>

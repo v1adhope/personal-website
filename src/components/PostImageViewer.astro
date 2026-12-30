@@ -1,0 +1,101 @@
+---
+import "viewerjs/dist/viewer.css";
+---
+
+<script>
+  const content = document.querySelector<HTMLElement>("[data-post-content]");
+  const imageSelector = "img:not(a img, button img)";
+  const images = content?.querySelectorAll<HTMLImageElement>(imageSelector);
+
+  if (content && images?.length) {
+    const { default: Viewer } = await import("viewerjs");
+    const controlLabels = {
+      "zoom-out": "Zoom out",
+      "zoom-in": "Zoom in",
+      mix: "Close image viewer",
+    };
+    let dialog: HTMLElement | null = null;
+    let opener: HTMLImageElement | null = null;
+    let background: HTMLElement[] = [];
+
+    for (const image of images) {
+      image.tabIndex = 0;
+      image.setAttribute("role", "button");
+      image.setAttribute("aria-haspopup", "dialog");
+      image.setAttribute(
+        "aria-label",
+        image.alt ? `Open image: ${image.alt}` : "Open image",
+      );
+    }
+
+    const viewer = new Viewer(content, {
+      className: "post-image-viewer",
+      filter: (image) => image.matches(imageSelector),
+      url: (image) => image.src || image.currentSrc,
+      navbar: false,
+      title: false,
+      toolbar: { zoomOut: true, zoomIn: true },
+      rotatable: false,
+      scalable: false,
+      transition: !window.matchMedia("(prefers-reduced-motion: reduce)")
+        .matches,
+      ready() {
+        dialog = document.querySelector(".post-image-viewer");
+        dialog?.setAttribute("aria-label", "Image viewer");
+
+        for (const [action, label] of Object.entries(controlLabels)) {
+          const control = dialog?.querySelector<HTMLElement>(
+            `[data-viewer-action="${action}"]`,
+          );
+          control?.setAttribute("aria-label", label);
+          control?.addEventListener("keydown", (event) => {
+            if (event.key !== " ") return;
+
+            event.preventDefault();
+            if (!event.repeat) control.click();
+          });
+        }
+      },
+      shown(event) {
+        const target = event.detail.originalEvent?.target;
+        opener = target instanceof HTMLImageElement ? target : null;
+
+        dialog?.removeAttribute("aria-labelledby");
+        background = Array.from(document.body.children).filter(
+          (element): element is HTMLElement =>
+            element instanceof HTMLElement &&
+            element !== dialog &&
+            !element.inert,
+        );
+        for (const element of background) element.inert = true;
+        dialog?.querySelector<HTMLElement>(".viewer-close")?.focus();
+      },
+      hidden() {
+        for (const element of background) element.inert = false;
+        background = [];
+        opener?.focus({ preventScroll: true });
+      },
+      zoom(event) {
+        if (!(event.detail.originalEvent instanceof KeyboardEvent)) return;
+
+        event.preventDefault();
+        viewer.zoomTo(event.detail.ratio, true);
+      },
+    });
+  }
+</script>
+
+<style>
+  :global([data-post-content] img[aria-haspopup="dialog"]) {
+    cursor: zoom-in;
+  }
+
+  :global(body.viewer-open) {
+    overflow: visible;
+    padding-right: 0 !important;
+  }
+
+  :global(.post-image-viewer .viewer-tooltip) {
+    pointer-events: none;
+  }
+</style>

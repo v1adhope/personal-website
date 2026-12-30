@@ -21,7 +21,8 @@
     "@astrojs/rss": "^4.0.20",
     "astro": "^7.5.3",
     "satteri-autolink-headings": "^0.3.1",
-    "text-case": "^1.2.11"
+    "text-case": "^1.2.11",
+    "viewerjs": "^1.15.2"
   },
   "devDependencies": {
     "cf": "^1.4.0",
