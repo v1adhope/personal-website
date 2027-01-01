@@ -18,6 +18,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Post titles
+
+- Use sentence case for blog post titles. Capitalize the first word of each sentence and any subtitle. Preserve the established capitalization of proper names, acronyms, and published book titles.
+
 ## Tags
 
 - Before introducing a new tag, review existing tags to ensure it has a clear scope. Reuse an existing tag when it already fits.
