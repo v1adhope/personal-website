@@ -14,13 +14,11 @@ interface Props {
     | "mail";
 }
 const { name, url, icon } = Astro.props;
-const external = url.startsWith("https://");
 ---
 
 <a href={url}>
   <Icon name={icon} />
   <span class="label">{name}</span>
-  {external && <Icon name="arrow-up-right" />}
 </a>
 
 <style>
@@ -37,12 +35,8 @@ const external = url.startsWith("https://");
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  a:hover .label {
+  a:is(:hover, :focus-visible) .label {
     text-decoration: underline;
     text-underline-offset: var(--md-sys-spacing-1);
-  }
-  a :global(.icon:last-child:not(:first-child)) {
-    width: var(--md-sys-spacing-3);
-    height: var(--md-sys-spacing-3);
   }
 </style>
